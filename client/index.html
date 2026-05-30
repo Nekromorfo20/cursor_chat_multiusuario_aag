@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat en Tiempo Real</title>
+    <link rel="stylesheet" href="/assets/css/main.css" />
+  </head>
+  <body class="app">
+    <main class="app__main">
+      <section class="auth-card" id="authCard" aria-label="Acceso al chat">
+        <header class="auth-card__header">
+          <p class="auth-card__eyebrow">Sesion segura</p>
+          <h1 class="auth-card__title">Conectate al chat en tiempo real</h1>
+          <p class="auth-card__subtitle">
+            Elige un nombre y un avatar para empezar a conversar.
+          </p>
+        </header>
+
+        <form class="auth-card__form" id="authForm" novalidate>
+          <label class="form-field">
+            <span class="form-field__label">Nombre de usuario</span>
+            <input
+              id="usernameInput"
+              class="form-field__control"
+              name="username"
+              type="text"
+              maxlength="24"
+              autocomplete="off"
+              placeholder="Ejemplo: AnaDev"
+              required
+            />
+          </label>
+
+          <fieldset class="avatar-picker">
+            <legend class="avatar-picker__legend">Selecciona tu avatar</legend>
+            <div class="avatar-picker__grid" id="avatarGrid"></div>
+          </fieldset>
+
+          <p class="feedback feedback--error" id="authFeedback" aria-live="polite"></p>
+
+          <button class="button button--primary" type="submit">
+            Entrar al chat
+          </button>
+        </form>
+      </section>
+
+      <section
+        class="chat-layout u-hidden"
+        id="chatLayout"
+        aria-label="Area del chat"
+      >
+        <aside class="chat-layout__sidebar">
+          <header class="chat-layout__sidebar-header">
+            <h2 class="chat-layout__title">Personas conectadas</h2>
+            <p class="status-badge status-badge--offline" id="connectionStatus">
+              Desconectado
+            </p>
+          </header>
+
+          <p class="chat-layout__counter" id="connectedCount">0 usuarios en linea</p>
+          <ul class="users-list" id="usersList" aria-live="polite"></ul>
+        </aside>
+
+        <section class="chat-layout__messages">
+          <header class="chat-layout__messages-header">
+            <h2 class="chat-layout__messages-title">Sala principal</h2>
+            <p class="chat-layout__messages-subtitle">
+              Los mensajes aparecen en tiempo real para todos.
+            </p>
+          </header>
+
+          <ol class="messages-list" id="messagesList" aria-live="polite"></ol>
+
+          <form class="composer" id="messageForm">
+            <label class="composer__field" for="messageInput">Escribe un mensaje</label>
+            <div class="composer__controls">
+              <input
+                id="messageInput"
+                class="composer__input"
+                name="message"
+                type="text"
+                maxlength="300"
+                autocomplete="off"
+                placeholder="Escribe algo..."
+                required
+              />
+              <button class="button button--accent" type="submit">Enviar</button>
+            </div>
+            <p class="feedback feedback--error" id="messageFeedback" aria-live="polite"></p>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

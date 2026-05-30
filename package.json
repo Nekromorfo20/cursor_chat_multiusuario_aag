@@ -1,0 +1,19 @@
+{
+  "name": "chat-tiempo-real",
+  "version": "1.0.0",
+  "description": "Aplicacion web de chat en tiempo real con Node.js y Socket.IO",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "keywords": [
+    "chat",
+    "socketio",
+    "realtime"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}
